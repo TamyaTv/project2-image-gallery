@@ -1,10 +1,11 @@
 # NYC Landmarks — Site Map
 
-All seven HTML pages are in the project root. The home page links to each landmark page, and every page shares the same header, navigation, and footer.
+All eight HTML pages are in the project root. The home page links to each landmark page, and every page shares the same header, navigation, and footer.
 
 | Page | Filename |
 | --- | --- |
 | Home | `index.html` |
+| About This Project | `about.html` |
 | Statue of Liberty | `landmark-liberty.html` |
 | Empire State Building | `landmark-empire.html` |
 | Staten Island Ferry | `landmark-ferry.html` |
@@ -18,7 +19,7 @@ Each landmark page contains a breadcrumb, landmark name as the `h1`, short intro
 
 ## Navigation order
 
-The primary navigation links to Home and all six landmark pages. Previous/Next links loop through the landmarks in this order:
+The primary navigation links to Home, About This Project, and all six landmark pages. Previous/Next links loop through the landmarks in this order:
 
 Statue of Liberty → Empire State Building → Staten Island Ferry → Wonder Wheel → Yankee Stadium → Roosevelt Island Tramway → Statue of Liberty
 
