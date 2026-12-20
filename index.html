@@ -59,6 +59,11 @@
     </section>
     <section class="landmark-section" aria-labelledby="landmarks-title">
       <div class="section-heading"><p class="eyebrow">Explore the city</p><h2 id="landmarks-title">Choose a landmark</h2><p>Open a page to learn more, see the photo, and find directions.</p></div>
+      <div class="landmark-filter">
+        <label for="landmark-search">Find a landmark</label>
+        <input id="landmark-search" type="search" placeholder="Search the six landmarks" autocomplete="off">
+        <p id="landmark-results" class="filter-status" role="status" aria-live="polite">Showing all six landmarks.</p>
+      </div>
       <div class="landmark-grid">
                 <figure class="landmark-card">
           <a class="card-link" href="landmark-liberty.html">
@@ -109,5 +114,6 @@
     <p>Site by Tamya Jones</p>
     <p><a href="images/credits.txt">Image credits</a></p>
   </footer>
+  <script src="script.js" defer></script>
 </body>
 </html>
