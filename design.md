@@ -1,7 +1,7 @@
-version: 2
-project: 2
-name: "TamyaTV"
-description: "A clean, modern photo gallery featuring landmarks, with simple typography, natural colors, and a layout that works on phones and computers."
+version: 4
+project: 4
+name: "Tamya Jones"
+description: "A responsive NYC landmarks guide with six landmark pages, photo credits, visitor information, and a keyboard-accessible FAQ interaction."
 tokensFile: "tokens.css"
 colors:
   defaultText: "var(--primary-text)"
@@ -56,63 +56,58 @@ layout:
   contentPadding: "var(--content-padding)"
 ---
 
-# Design system
+# NYC Landmarks — Project 4 Design System
 
 ## Overview
 
-A clean, modern photo gallery featuring landmarks, with simple typography, natural colors, and a layout that works on phones and computers.
+This project is a responsive guide to six NYC landmarks: the Statue of Liberty, Empire State Building, Staten Island Ferry, Wonder Wheel, Yankee Stadium, and Roosevelt Island Tramway. The home page introduces the tour, includes a video, highlights one landmark, and links to the six detail pages. Each detail page includes an introduction, image and photo credit, information about the landmark, directions, visitor links, and previous/next navigation.
 
-This guide describes the choices in tokens.css. Use the CSS variables above rather than copying their values. Keep design.md and tokens.css in your project folder, and link tokens.css before your own stylesheet on every page. Add page-specific styling in your own stylesheet.
+The site uses the existing navy, green, cream, and pale-blue palette. Montserrat is used for headings and Open Sans for body text. The same token file is linked before the main stylesheet on every page so the design stays consistent.
 
 ## Colors
 
-Use `var(--primary-text)` on `var(--primary-background)` for the default palette. Add the alternate class to use `var(--alternate-text)` on `var(--alternate-background)`.
+Use `var(--primary-text)` on `var(--primary-background)` for the main page. The alternate pale-blue areas use `var(--alternate-text)` and `var(--alternate-background)`. Links use the green action colors in the main theme and the blue action colors in alternate areas. Keep links underlined and provide a visible focus style.
 
-Default links and button backgrounds use `var(--action)` and `var(--action-hover)`; button text uses `var(--button-text)`. In alternate areas, use `var(--alternate-action)`, `var(--alternate-action-hover)`, and `var(--alternate-button-text)`. Keep links underlined.
-
-### Contrast targets
-
-Aim for WCAG AAA contrast for normal text; WCAG AA is the minimum. Check these text/background pairings, including hover states:
-
-- `var(--primary-text)` on `var(--primary-background)`
-- `var(--action)` on `var(--primary-background)`
-- `var(--action-hover)` on `var(--primary-background)`
-- `var(--button-text)` on `var(--action)`
-- `var(--button-text)` on `var(--action-hover)`
-- `var(--alternate-text)` on `var(--alternate-background)`
-- `var(--alternate-action)` on `var(--alternate-background)`
-- `var(--alternate-action-hover)` on `var(--alternate-background)`
-- `var(--alternate-button-text)` on `var(--alternate-action)`
-- `var(--alternate-button-text)` on `var(--alternate-action-hover)`
+Check text, links, buttons, and hover states for WCAG contrast. Do not assume a color combination passes without testing it with a contrast checker.
 
 ## Typography
 
-Use `var(--base-family)` for body text and `var(--headings-family)` for headings. Body text uses `var(--text-size-md)`, small text uses `var(--text-size-sm)`, and each heading uses its selected variable in headingSizes above.
-
-Use `var(--line-height-base)` for body line height and `var(--line-height-headings)` for heading line height. The html rule in tokens.css sets the root size; rem-based sizes scale from it. The form's xxl and xxxl labels correspond to --text-size-2xl and --text-size-3xl.
+Use `var(--base-family)` for paragraphs and `var(--headings-family)` for headings. The body uses `var(--text-size-md)`; smaller credits use `var(--text-size-sm)` or `var(--text-size-xs)`. Heading sizes follow the variables listed above. Keep headings in order and use one page-level h1 on each page.
 
 ## Spacing and layout
 
-Use the spacing variables listed above. Each --space-N token is a multiplier of `var(--space-unit)`.
+Spacing uses the `--space-*` variables. The page width, grid gap, section spacing, and content padding use the layout variables in tokens.css. The landmark cards use CSS Grid, while the header navigation and previous/next links use Flexbox. Images stay within their containers and the detail layout changes to one column on smaller screens.
 
-- `var(--page-width)`: maximum page width.
-- `var(--grid-gap)`: space between grid items, not around the grid.
-- `var(--section-spacing)`: space between sections.
-- `var(--content-padding)`: padding inside sections, outside a nested grid.
+## Responsive behavior
 
-Read tokens.css to see which spacing step each layout variable uses. Text wraps within its containing element; there is no separate line-length variable.
+The stylesheet includes breakpoints at 900px and 600px. At narrower widths, the header and navigation stack, the landmark details become a single column, and the home-page navigation becomes a two-column link grid. The landmark card grid adjusts to the available width. The home and detail pages use square image sources for smaller screens where provided.
+
+## Interaction and accessibility
+
+The home page includes a short FAQ using native HTML `details` and `summary` elements. Visitors can open and close each answer using a mouse, touch, or keyboard. This is separate from the main navigation, and the native elements provide built-in keyboard behavior. Focus styles are visible for links and the FAQ summary.
+
+Images include descriptive alt text, photo credits link to their original sources, the video iframe has a title, and navigation landmarks have accessible labels. Continue checking all pages with keyboard navigation and at mobile and desktop widths.
+
+## Files
+
+- `index.html`: home page, video, featured landmark, FAQ, and six-card landmark grid.
+- `landmark-liberty.html`, `landmark-empire.html`, `landmark-ferry.html`, `landmark-wonder.html`, `landmark-yankee.html`, and `landmark-tram.html`: individual landmark pages.
+- `tokens.css`: shared CSS design tokens and base styles.
+- `style.css`: site layout, responsive rules, and component styling.
+- `site-map.md`: page hierarchy and navigation order.
+- `Narrow.tokens.json` and `Wide.tokens.json`: token exports for the two responsive layouts.
+- `project4-quick-check.md` and `project4-self-assessment.md`: review notes and remaining manual checks.
 
 ## Do and Don't
 
 ### Do
-
-- Use the same tokens.css on every page to keep the design consistent.
-- Reuse the CSS variables for colors, typography, spacing, and layout.
-- Use headings in order, beginning with one page-title h1.
-- Keep underlined links and visible keyboard focus.
+- Keep the shared palette and typography consistent across all pages.
+- Use the existing CSS variables for spacing, colors, and type.
+- Keep alt text meaningful and photo credits attached to their images.
+- Test keyboard access, responsive layouts, and contrast.
 
 ### Don't
-
-- Add one-off design values when an existing variable fits.
-- Rely on color alone to communicate meaning.
-- Change a design choice in only one exported file. Update the form and export a fresh set of files when the design changes.
+- Add unrelated pages or extra names to the project.
+- Rely on color alone to communicate information.
+- Mark a test as passed unless it has actually been completed.
+- Add one-off styles when an existing token can be used.
